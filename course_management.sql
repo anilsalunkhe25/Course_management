@@ -148,3 +148,123 @@ CREATE TABLE teaching_logs (
         hours_completed IS NULL OR hours_completed >= 0
     )
 );
+
+-- updated database according to api implementation
+
+
+ALTER TABLE users
+MODIFY role ENUM('admin', 'staff') DEFAULT 'staff';
+
+ALTER TABLE courses
+MODIFY status ENUM(
+    'upcoming',
+    'ongoing',
+    'completed'
+) DEFAULT 'upcoming';
+
+ALTER TABLE modules
+MODIFY status ENUM(
+    'upcoming',
+    'ongoing',
+    'completed'
+) DEFAULT 'upcoming';
+
+ALTER TABLE schedules
+DROP FOREIGN KEY schedules_ibfk_3;
+
+ALTER TABLE schedules
+DROP COLUMN staff_id;
+
+ALTER TABLE schedules
+MODIFY session_type ENUM(
+    'theory',
+    'lab',
+    'practical'
+) DEFAULT 'theory';
+
+ALTER TABLE schedules
+MODIFY status ENUM(
+    'scheduled',
+    'completed',
+    'missed',
+    'cancelled'
+) DEFAULT 'scheduled';
+
+
+SHOW CREATE TABLE schedules;
+
+CREATE TABLE schedule_staff (
+    schedule_id INT NOT NULL,
+    staff_id INT NOT NULL,
+
+    PRIMARY KEY (schedule_id, staff_id),
+
+    FOREIGN KEY (schedule_id)
+        REFERENCES schedules(schedule_id),
+
+    FOREIGN KEY (staff_id)
+        REFERENCES users(user_id)
+);
+
+CREATE TABLE weekly_schedules (
+    weekly_schedule_id INT PRIMARY KEY AUTO_INCREMENT,
+    course_id INT NOT NULL,
+    module_id INT NOT NULL,
+    start_date DATE NOT NULL,
+    end_date DATE NOT NULL,
+    working_days JSON NOT NULL,
+    created_by INT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+    FOREIGN KEY (course_id)
+        REFERENCES courses(course_id),
+
+    FOREIGN KEY (module_id)
+        REFERENCES modules(module_id),
+
+    FOREIGN KEY (created_by)
+        REFERENCES users(user_id),
+
+    CHECK (end_date >= start_date)
+);
+
+CREATE TABLE weekly_schedule_sessions (
+    template_id INT PRIMARY KEY AUTO_INCREMENT,
+    weekly_schedule_id INT NOT NULL,
+    start_time TIME NOT NULL,
+    end_time TIME NOT NULL,
+    session_type ENUM(
+        'theory',
+        'lab',
+        'practical'
+    ) DEFAULT 'theory',
+    topic VARCHAR(255),
+
+    FOREIGN KEY (weekly_schedule_id)
+        REFERENCES weekly_schedules(weekly_schedule_id),
+
+    CHECK (end_time > start_time)
+);
+
+CREATE TABLE weekly_session_staff (
+    template_id INT NOT NULL,
+    staff_id INT NOT NULL,
+
+    PRIMARY KEY (template_id, staff_id),
+
+    FOREIGN KEY (template_id)
+        REFERENCES weekly_schedule_sessions(template_id),
+
+    FOREIGN KEY (staff_id)
+        REFERENCES users(user_id)
+);
+
+ALTER TABLE schedules
+ADD COLUMN weekly_schedule_id INT NULL,
+ADD CONSTRAINT fk_schedules_weekly
+    FOREIGN KEY (weekly_schedule_id)
+    REFERENCES weekly_schedules(weekly_schedule_id);
+    
+    ALTER TABLE teaching_logs
+ADD CONSTRAINT unique_schedule_staff_log
+UNIQUE (schedule_id, staff_id);
