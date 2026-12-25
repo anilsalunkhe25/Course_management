@@ -86,6 +86,6 @@ Server runs at:
 | Method | Endpoint | Purpose |
 |---|---|---|
 | GET | `/health` | Check server status |
-| GET | `/db-test` | Check MySQL connection |
+| GET | `/database` | Check MySQL connection |
 
 
