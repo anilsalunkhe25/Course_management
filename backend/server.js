@@ -5,6 +5,7 @@ const db = require('./config/db')
 
 const courseRoutes = require('./routes/courseRoutes');
 const userRouter = require('./routes/userRoutes');
+const moduleRoutes = require('./routes/moduleRoutes');
 
 
 const app = express();
