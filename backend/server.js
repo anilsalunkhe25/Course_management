@@ -3,6 +3,10 @@ const dotenv = require('dotenv')
 dotenv.config()
 const db = require('./config/db')
 
+const courseRoutes = require('./routes/courseRoutes');
+const userRouter = require('./routes/userRoutes');
+
+
 const app = express();
 app.use(express.json());
 //post api- create course
