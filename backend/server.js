@@ -2,9 +2,12 @@ const express = require('express');
 const dotenv = require('dotenv')
 dotenv.config()
 const db = require('./config/db')
+const courseRoutes = require('./routes/courseRoutes');
 
 const app = express();
 app.use(express.json());
+//post api- create course
+app.use('/api/v1/courses', courseRoutes);
 
 //api health
 app.get("/api/v1/health",async(req,res)=>{
@@ -31,6 +34,7 @@ app.get("/api/v1/database",async(req,res)=>{
         });
     }
 });
+
 
 
 app.listen(process.env.PORT,(err)=>{
