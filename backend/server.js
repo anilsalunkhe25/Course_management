@@ -2,6 +2,7 @@ const express = require('express');
 const dotenv = require('dotenv')
 dotenv.config()
 const db = require('./config/db')
+const userRouter = require('./routes/userRoutes');
 
 const app = express();
 app.use(express.json());
@@ -31,6 +32,10 @@ app.get("/api/v1/database",async(req,res)=>{
         });
     }
 });
+
+//user router
+
+app.use("/api/v1",userRouter);
 
 
 app.listen(process.env.PORT,(err)=>{
