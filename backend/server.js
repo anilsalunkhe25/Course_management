@@ -2,42 +2,39 @@ const express = require('express');
 const dotenv = require('dotenv')
 dotenv.config()
 const db = require('./config/db')
-const userRouter = require('./routes/userRoutes');
 
 const app = express();
 app.use(express.json());
+//post api- create course
+app.use('/api/v1/courses', courseRoutes);
 
 //api health
-app.get("/api/v1/health",async(req,res)=>{
+app.get("/api/v1/health", async (req, res) => {
     res.status(200).json({
-        success:true,
-        message:'API is running'
+        success: true,
+        message: 'API is running'
     });
 });
 
 //databse connection verify
-app.get("/api/v1/database",async(req,res)=>{
-    try{    
-        const [result]=await db.query('SELECT 1 AS connected')
+app.get("/api/v1/database", async (req, res) => {
+    try {
+        const [result] = await db.query('SELECT 1 AS connected')
         res.status(200).json({
-            success:true,
-            message:'Database connected',
-            data:result
+            success: true,
+            message: 'Database connected',
+            data: result
         });
-    }catch(err){
-        console.log('Database error:',err.message)
+    } catch (err) {
+        console.log('Database error:', err.message)
         res.status(500).json({
-            success:false,
-            message:'Databse is not connected'
+            success: false,
+            message: 'Databse is not connected'
         });
     }
 });
 
-//user router
 
-app.use("/api/v1",userRouter);
-
-
-app.listen(process.env.PORT,(err)=>{
+app.listen(process.env.PORT, (err) => {
     console.log(`server started at the port ${process.env.PORT}`)
 });
