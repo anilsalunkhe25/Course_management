@@ -7,6 +7,8 @@ const courseRoutes = require('./routes/courseRoutes');
 const app = express();
 app.use(express.json());
 //post api- create course
+
+//post - courseAdd
 app.use('/api/v1/courses', courseRoutes);
 
 //api health
