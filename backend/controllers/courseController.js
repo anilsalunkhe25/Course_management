@@ -197,8 +197,116 @@ const getCourseById = async (req, res) => {
     }
 };
 
+//put - update course by id 
+
+const updateCourse = async (req, res) => {
+    try {
+        const { id } = req.params;
+
+        const {
+            course_name,
+            description,
+            start_date,
+            end_date,
+            total_planned_hours,
+            status
+        } = req.body;
+
+        // Check whether course exists
+        const [existingCourse] = await db.query(
+            'SELECT * FROM courses WHERE course_id = ?',
+            [id]
+        );
+
+        if (existingCourse.length === 0) {
+            return res.status(404).json({
+                success: false,
+                message: 'Course not found'
+            });
+        }
+
+        // Update course
+        const [result] = await db.query(
+            `UPDATE courses
+             SET course_name = ?,
+                 description = ?,
+                 start_date = ?,
+                 end_date = ?,
+                 total_planned_hours = ?,
+                 status = ?
+             WHERE course_id = ?`,
+            [
+                course_name,
+                description,
+                start_date,
+                end_date,
+                total_planned_hours,
+                status,
+                id
+            ]
+        );
+
+        res.status(200).json({
+            success: true,
+            message: 'Course updated successfully'
+        });
+
+    } catch (err) {
+        console.log('Update course error:', err.message);
+
+        res.status(500).json({
+            success: false,
+            message: 'Failed to update course'
+        });
+    }
+};
+
+
+//delete - delete course by id
+
+const deleteCourse = async (req, res) => {
+    try {
+        const { id } = req.params;
+
+        // Check whether course exists
+        const [existingCourse] = await db.query(
+            'SELECT * FROM courses WHERE course_id = ?',
+            [id]
+        );
+
+        if (existingCourse.length === 0) {
+            return res.status(404).json({
+                success: false,
+                message: 'Course not found'
+            });
+        }
+
+        // Delete course
+        await db.query(
+            'DELETE FROM courses WHERE course_id = ?',
+            [id]
+        );
+
+        res.status(200).json({
+            success: true,
+            message: 'Course deleted successfully'
+        });
+
+    } catch (err) {
+        console.log('Delete course error:', err.message);
+
+        res.status(500).json({
+            success: false,
+            message: 'Failed to delete course'
+        });
+    }
+};
+
+
 module.exports = {
     createCourse,
     getAllCourses,
-    getCourseById
+    getCourseById,
+    updateCourse,
+    deleteCourse
 };
