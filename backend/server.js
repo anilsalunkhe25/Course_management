@@ -4,10 +4,15 @@ dotenv.config()
 const db = require('./config/db')
 const userRouter = require('./routes/userRoutes');
 const moduleRoutes = require('./routes/moduleRoutes');
+const courseRoutes = require('./routes/courseRoutes');
 
 
 const app = express();
 app.use(express.json());
+//post api- create course
+
+//post - courseAdd
+app.use('/api/v1/courses', courseRoutes);
 
 //api health
 app.get("/api/v1/health",async(req,res)=>{
