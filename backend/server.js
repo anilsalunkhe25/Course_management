@@ -10,8 +10,7 @@ const moduleRoutes = require('./routes/moduleRoutes');
 
 const app = express();
 app.use(express.json());
-//post api- create course
-app.use('/api/v1/courses', courseRoutes);
+
 
 //api health
 app.get("/api/v1/health", async (req, res) => {
@@ -39,6 +38,8 @@ app.get("/api/v1/database", async (req, res) => {
     }
 });
 
+//post api- create course
+app.use('/api/v1/courses', courseRoutes);
 
 app.listen(process.env.PORT, (err) => {
     console.log(`server started at the port ${process.env.PORT}`)

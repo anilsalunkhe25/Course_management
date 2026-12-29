@@ -304,9 +304,5 @@ const deleteCourse = async (req, res) => {
 
 
 module.exports = {
-    createCourse,
-    getAllCourses,
-    getCourseById,
-    updateCourse,
-    deleteCourse
+    createCourse
 };
