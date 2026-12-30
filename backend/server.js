@@ -5,11 +5,12 @@ const db = require("./config/db");
 const userRouter = require("./routes/userRoutes");
 const moduleRoutes = require("./routes/moduleRoutes");
 const courseRoutes = require("./routes/courseRoutes");
+const authRouter = require("./routes/authRoutes");
 
 const app = express();
 app.use(express.json());
-//post api- create course
-
+//auth
+app.use("/api/v1/auth", authRouter);
 //api health
 app.get("/api/v1/health", async (req, res) => {
   res.status(200).json({
