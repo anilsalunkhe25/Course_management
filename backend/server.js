@@ -9,6 +9,8 @@ const authRouter = require("./routes/authRoutes");
 
 const app = express();
 app.use(express.json());
+
+
 //auth
 app.use("/api/v1/auth", authRouter);
 //api health
@@ -37,11 +39,11 @@ app.get("/api/v1/database", async (req, res) => {
   }
 });
 
+//post api- create course
+app.use("/api/v1/course", courseRoutes);
 //user router
 app.use("/api/v1", userRouter);
 
-//post - courseAdd
-app.use("/api/v1/courses", courseRoutes);
 
 //module router
 app.use("/api/v1/modules", moduleRoutes);
